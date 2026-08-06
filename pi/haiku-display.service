@@ -1,0 +1,16 @@
+[Unit]
+Description=HAIKU Display Controller
+After=network.target graphical.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/haiku-display
+ExecStart=/usr/bin/python3 /home/pi/haiku-display/display-control.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

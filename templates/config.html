@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAIKU Configuration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateX(400px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: #4CAF50;
+        }
+
+        .notification.error {
+            background: #F44336;
+        }
+
+        .link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ HAIKU Configuration</h1>
+        <p class="subtitle">Home Assistant Immich Kiosk Unified - Configure your smart photo frame</p>
+
+        <form id="config-form">
+            <!-- Immich Settings -->
+            <div class="section">
+                <h2 class="section-title">Immich Settings</h2>
+                
+                <div class="form-group">
+                    <label for="immich-url">Immich Server URL</label>
+                    <input type="text" id="immich-url" placeholder="http://192.168.1.100:2283" required>
+                    <div class="help-text">URL of your Immich server</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="immich-api-key">API Key</label>
+                    <input type="text" id="immich-api-key" placeholder="Your Immich API key" required>
+                    <div class="help-text">Get from Immich Settings → Account → API Keys</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="immich-album-id">Album ID (Optional)</label>
+                    <input type="text" id="immich-album-id" placeholder="Leave empty for all photos">
+                    <div class="help-text">Specify an album ID to show only photos from that album</div>
+                </div>
+            </div>
+
+            <!-- Home Assistant Settings -->
+            <div class="section">
+                <h2 class="section-title">Home Assistant Settings</h2>
+                
+                <div class="form-group">
+                    <label for="ha-url">Home Assistant URL</label>
+                    <input type="text" id="ha-url" placeholder="http://homeassistant.local:8123" required>
+                    <div class="help-text">URL of your Home Assistant instance</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ha-token">Long-Lived Access Token</label>
+                    <input type="text" id="ha-token" placeholder="Your access token" required>
+                    <div class="help-text">Create in Profile → Security → Long-Lived Access Tokens</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ha-timer-entity">Timer Entity</label>
+                    <input type="text" id="ha-timer-entity" placeholder="timer.kitchen_timer">
+                    <div class="help-text">Entity ID of the timer to monitor</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ha-camera-entity">Camera Entity</label>
+                    <input type="text" id="ha-camera-entity" placeholder="camera.doorbell">
+                    <div class="help-text">Camera entity to display</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ha-doorbell-trigger">Doorbell Trigger</label>
+                    <input type="text" id="ha-doorbell-trigger" placeholder="binary_sensor.doorbell">
+                    <div class="help-text">Binary sensor that triggers camera display</div>
+                </div>
+            </div>
+
+            <!-- Slideshow Settings -->
+            <div class="section">
+                <h2 class="section-title">Slideshow Settings</h2>
+                
+                <div class="form-group">
+                    <label for="slideshow-interval">Interval (seconds)</label>
+                    <input type="number" id="slideshow-interval" value="30" min="5" max="300">
+                    <div class="help-text">Time between photo changes</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="slideshow-transition">Transition Effect</label>
+                    <select id="slideshow-transition">
+                        <option value="fade">Fade</option>
+                        <option value="slide">Slide</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="slideshow-shuffle" checked>
+                    <label for="slideshow-shuffle">Shuffle Photos</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="slideshow-cache-size">Cache Size</label>
+                    <input type="number" id="slideshow-cache-size" value="5" min="3" max="10">
+                    <div class="help-text">Images to preload (keep at 3-5 for 500MB RAM)</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="slideshow-background">Background Style (for portrait photos)</label>
+                    <select id="slideshow-background">
+                        <option value="blur">Blurred (same image, blurred)</option>
+                        <option value="black">Black</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Display Settings -->
+            <div class="section">
+                <h2 class="section-title">Display Settings</h2>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="display-show-timer" checked>
+                    <label for="display-show-timer">Show Timer Countdown</label>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="display-show-camera" checked>
+                    <label for="display-show-camera">Show Camera on Doorbell</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="display-timer-position">Timer Position</label>
+                    <select id="display-timer-position">
+                        <option value="top-right">Top Right</option>
+                        <option value="top-left">Top Left</option>
+                        <option value="bottom-right">Bottom Right</option>
+                        <option value="bottom-left">Bottom Left</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="display-timer-style">Timer Display Style</label>
+                    <select id="display-timer-style">
+                        <option value="both">Progress Bar + Numbers</option>
+                        <option value="progressbar">Progress Bar Only</option>
+                        <option value="numbers">Numbers Only</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="display-camera-duration">Camera Display Duration (seconds)</label>
+                    <input type="number" id="display-camera-duration" value="30" min="10" max="120">
+                    <div class="help-text">How long to show camera after doorbell trigger</div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button type="button" class="btn-secondary" onclick="window.location.href='/'">
+                    ← Back to Slideshow
+                </button>
+                <button type="submit" class="btn-primary">
+                    💾 Save Configuration
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Load current configuration
+        async function loadConfig() {
+            try {
+                const response = await fetch('/api/config');
+                const config = await response.json();
+                
+                // Immich
+                document.getElementById('immich-url').value = config.immich.url;
+                document.getElementById('immich-api-key').value = config.immich.api_key;
+                document.getElementById('immich-album-id').value = config.immich.album_id;
+                
+                // Home Assistant
+                document.getElementById('ha-url').value = config.home_assistant.url;
+                document.getElementById('ha-token').value = config.home_assistant.token;
+                document.getElementById('ha-timer-entity').value = config.home_assistant.timer_entity;
+                document.getElementById('ha-camera-entity').value = config.home_assistant.camera_entity;
+                document.getElementById('ha-doorbell-trigger').value = config.home_assistant.doorbell_trigger;
+                
+                // Slideshow
+                document.getElementById('slideshow-interval').value = config.slideshow.interval;
+                document.getElementById('slideshow-transition').value = config.slideshow.transition;
+                document.getElementById('slideshow-shuffle').checked = config.slideshow.shuffle;
+                document.getElementById('slideshow-cache-size').value = config.slideshow.cache_size;
+                document.getElementById('slideshow-background').value = config.slideshow.background_style || 'blur';
+                
+                // Display
+                document.getElementById('display-show-timer').checked = config.display.show_timer;
+                document.getElementById('display-show-camera').checked = config.display.show_camera;
+                document.getElementById('display-timer-position').value = config.display.timer_position;
+                document.getElementById('display-timer-style').value = config.display.timer_style || 'both';
+                document.getElementById('display-camera-duration').value = config.display.camera_duration;
+            } catch (error) {
+                console.error('Failed to load config:', error);
+                showNotification('Failed to load configuration', 'error');
+            }
+        }
+
+        // Save configuration
+        async function saveConfig(event) {
+            event.preventDefault();
+            
+            const config = {
+                immich: {
+                    url: document.getElementById('immich-url').value,
+                    api_key: document.getElementById('immich-api-key').value,
+                    album_id: document.getElementById('immich-album-id').value
+                },
+                home_assistant: {
+                    url: document.getElementById('ha-url').value,
+                    token: document.getElementById('ha-token').value,
+                    timer_entity: document.getElementById('ha-timer-entity').value,
+                    camera_entity: document.getElementById('ha-camera-entity').value,
+                    doorbell_trigger: document.getElementById('ha-doorbell-trigger').value
+                },
+                slideshow: {
+                    interval: parseInt(document.getElementById('slideshow-interval').value),
+                    transition: document.getElementById('slideshow-transition').value,
+                    shuffle: document.getElementById('slideshow-shuffle').checked,
+                    cache_size: parseInt(document.getElementById('slideshow-cache-size').value),
+                    background_style: document.getElementById('slideshow-background').value
+                },
+                display: {
+                    show_timer: document.getElementById('display-show-timer').checked,
+                    show_camera: document.getElementById('display-show-camera').checked,
+                    timer_position: document.getElementById('display-timer-position').value,
+                    timer_style: document.getElementById('display-timer-style').value,
+                    camera_duration: parseInt(document.getElementById('display-camera-duration').value)
+                },
+                server: {
+                    host: "0.0.0.0",
+                    port: 8080,
+                    debug: false
+                }
+            };
+            
+            try {
+                const response = await fetch('/api/config', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(config)
+                });
+                
+                if (response.ok) {
+                    showNotification('Configuration saved successfully!', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 2000);
+                } else {
+                    throw new Error('Failed to save configuration');
+                }
+            } catch (error) {
+                console.error('Failed to save config:', error);
+                showNotification('Failed to save configuration', 'error');
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize
+        document.getElementById('config-form').addEventListener('submit', saveConfig);
+        loadConfig();
+    </script>
+</body>
+</html>

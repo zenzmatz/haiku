@@ -1,0 +1,17 @@
+[Unit]
+Description=HAIKU - Home Assistant Immich Kiosk Unified
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/haiku
+Environment="PATH=/home/pi/haiku/venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/home/pi/haiku/venv/bin/python /home/pi/haiku/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

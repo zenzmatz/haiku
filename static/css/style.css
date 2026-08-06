@@ -1,0 +1,270 @@
+/* Immich HA Kiosk Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000;
+    overflow: hidden;
+    cursor: none; /* Hide cursor in kiosk mode */
+}
+
+/* Slideshow Container */
+#slideshow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    overflow: hidden;
+}
+
+/* Blurred background for portrait photos */
+.slide-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(15px);
+    -webkit-filter: blur(15px);
+    transform: scale(1.2) translateZ(0);
+    -webkit-transform: scale(1.2) translateZ(0);
+    opacity: 0.6;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 1;
+    will-change: opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.slide-background.hidden {
+    opacity: 0;
+}
+
+.slide-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: opacity 1s ease-in-out;
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide-image.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.slide-image.fade-out {
+    opacity: 0;
+}
+
+.slide-image.fade-in {
+    opacity: 1;
+}
+
+/* Timer Overlay - no styling, just container */
+#timer-overlay {
+    pointer-events: none;
+}
+
+/* Show timer elements when overlay is visible */
+#timer-overlay:not(.hidden) .timer-bar-container {
+    display: block;
+}
+
+#timer-overlay:not(.hidden) .timer-countdown {
+    display: block;
+}
+
+/* Timer bar container - full width at top */
+.timer-bar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: none;
+}
+
+.timer-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--timer-bar-color, #4CAF50);
+    transition: width 0.5s linear, background-color 0.3s;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.8);
+}
+
+/* Timer countdown text */
+.timer-countdown {
+    position: fixed;
+    top: 50px;
+    right: 40px;
+    font-size: 96px;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 6px;
+    color: var(--timer-text-color, #FFFFFF);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.6);
+    font-weight: bold;
+    z-index: 1001;
+    display: none;
+    white-space: nowrap;
+    background: rgba(60, 60, 60, 0.7);
+    padding: 20px 40px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.timer-countdown.warning {
+    animation: pulse 1s infinite;
+}
+
+.timer-countdown.critical {
+    color: var(--timer-warning-color, #FF5252);
+    animation: pulse 0.5s infinite;
+}
+
+.timer-bar.warning {
+    background: var(--timer-warning-color, #FF5252);
+    box-shadow: 0 0 20px rgba(255, 82, 82, 0.8);
+    animation: pulse 0.5s infinite;
+}
+    stroke: #FF9800;
+}
+
+.timer-progress-bar.critical {
+    stroke: #F44336;
+    animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+/* Camera Overlay */
+#camera-overlay {
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#camera-overlay.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#camera-feed {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+}
+
+.camera-label {
+    margin-top: 20px;
+    font-size: 32px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* Loading Indicator */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 1000;
+}
+
+.loading.hidden {
+    display: none;
+}
+
+.spinner {
+    border: 8px solid rgba(255, 255, 255, 0.1);
+    border-top: 8px solid #4CAF50;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    font-size: 24px;
+    margin-top: 20px;
+}
+
+/* Overlay base class */
+.overlay {
+    position: fixed;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .timer-text {
+        font-size: 32px;
+    }
+    
+    .timer-icon {
+        font-size: 28px;
+    }
+    
+    #timer-overlay {
+        padding: 15px 20px;
+    }
+    
+    .camera-label {
+        font-size: 24px;
+    }
+}

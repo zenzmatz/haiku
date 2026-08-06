@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAIKU - Smart Photo Frame</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Slideshow Container -->
+    <div id="slideshow-container">
+        <!-- Blurred background images -->
+        <div id="current-bg" class="slide-background"></div>
+        <div id="next-bg" class="slide-background hidden"></div>
+        
+        <!-- Main images -->
+        <img id="current-image" class="slide-image" alt="Loading...">
+        <img id="next-image" class="slide-image hidden" alt="">
+    </div>
+
+    <!-- Timer Countdown Overlay -->
+    <div id="timer-overlay" class="overlay hidden">
+        <div class="timer-bar-container">
+            <div class="timer-bar" id="timer-bar"></div>
+        </div>
+        <div class="timer-countdown" id="timer-text">00:00</div>
+    </div>
+
+    <!-- Camera Feed Overlay -->
+    <div id="camera-overlay" class="overlay hidden fullscreen">
+        <img id="camera-feed" src="" alt="Camera Feed">
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Loading slideshow...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/slideshow.js"></script>
+    <script src="/static/js/countdown.js"></script>
+    <script src="/static/js/camera.js"></script>
+</body>
+</html>
