@@ -15,6 +15,8 @@ class Slideshow {
         this.intervalId = null;
         this.isTransitioning = false;
         this.useCurrentSlot = true; // Track which slot is currently visible
+        this.lastImageShownAt = Date.now();
+        this.watchdogId = null;
         
         this.config = null;
     }
@@ -36,8 +38,21 @@ class Slideshow {
             console.log('Slideshow initialized');
         } catch (error) {
             console.error('Failed to initialize slideshow:', error);
-            this.showError('Failed to load slideshow. Check configuration.');
+            this.showError('Failed to load slideshow. Retrying...');
+            setTimeout(() => this.init(), 15000);
         }
+    }
+
+    startWatchdog() {
+        if (this.watchdogId) return;
+        // Kiosk has no operator: reload the page if images stop changing.
+        this.watchdogId = setInterval(() => {
+            const maxStall = Math.max(this.interval * 3, 5 * 60 * 1000);
+            if (Date.now() - this.lastImageShownAt > maxStall) {
+                console.warn('No new image for too long, reloading page');
+                window.location.reload();
+            }
+        }, 60 * 1000);
     }
 
     async loadConfig() {
@@ -55,7 +70,7 @@ class Slideshow {
         if (this.isTransitioning) return;
         
         try {
-            const response = await fetch('/api/images/next');
+            const response = await fetch('/api/images/next', { cache: 'no-store' });
             if (!response.ok) {
                 throw new Error('Failed to fetch image');
             }
@@ -70,6 +85,7 @@ class Slideshow {
             };
             img.onerror = () => {
                 console.error('Failed to load image');
+                URL.revokeObjectURL(imageUrl);
                 // Try next image after a delay
                 setTimeout(() => this.loadNextImage(), 5000);
             };
@@ -104,6 +120,7 @@ class Slideshow {
 
         // Toggle for next transition
         this.useCurrentSlot = !this.useCurrentSlot;
+        this.lastImageShownAt = Date.now();
 
         // Set the NEW content on target elements
         // (target should already be hidden from previous transition cleanup)
@@ -144,21 +161,19 @@ class Slideshow {
             sourceImg.classList.add('hidden');
             sourceBg.classList.add('hidden');
             
-            // IMPORTANT: Clear old content to prevent ghosting on next reuse
-            sourceImg.src = '';
+            // Revoke the old blob before clearing src, otherwise it leaks
+            const oldSrc = sourceImg.getAttribute('src') || '';
+            if (oldSrc.startsWith('blob:')) {
+                URL.revokeObjectURL(oldSrc);
+            }
+            
+            // Clear old content to prevent ghosting on next reuse
+            sourceImg.removeAttribute('src');
             sourceBg.style.backgroundImage = '';
             
             // Reset opacity for next transition
             sourceImg.style.opacity = '1';
             sourceBg.style.opacity = '1';
-            
-            // Free memory - revoke old image blob
-            if (sourceImg.src.startsWith('blob:')) {
-                URL.revokeObjectURL(sourceImg.src);
-            }
-            
-            // Clear old background image to free memory
-            sourceBg.style.backgroundImage = '';
             
             this.isTransitioning = false;
         }, 800); // Match CSS transition time
@@ -178,6 +193,7 @@ class Slideshow {
         this.intervalId = setInterval(() => {
             this.loadNextImage();
         }, this.interval);
+        this.startWatchdog();
         
         console.log(`Slideshow started with ${this.interval}ms interval`);
     }
